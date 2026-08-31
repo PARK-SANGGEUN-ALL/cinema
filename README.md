@@ -28,13 +28,13 @@
 `index.html`과 `uni/` 안의 26개 파일에 들어 있는
 
 ```
-https://USERNAME.github.io/REPO
+https://park-sanggeun-all.github.io
 ```
 
 이 부분을 본인 주소(예: `https://hong.github.io/moduui-jinhak`)로 바꿔 주세요.
 
 **한꺼번에 바꾸는 방법 (VS Code 기준)**
-`Ctrl+Shift+F` → 찾기 `https://USERNAME.github.io/REPO` →
+`Ctrl+Shift+F` → 찾기 `https://park-sanggeun-all.github.io` →
 바꾸기에 본인 주소 입력 → 전체 바꾸기.
 
 바꾸지 않아도 사이트는 정상 작동합니다. 썸네일만 안 나옵니다.
