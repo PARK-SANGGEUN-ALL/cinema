@@ -1,0 +1,253 @@
+/* ============================================================
+   page-kit.css  ·  모든 대학 페이지 공용 반응형 + 네비게이션
+   휴대폰 / 태블릿 / 노트북 3단계 대응
+   ============================================================ */
+
+:root{
+  --pk-safe-b: env(safe-area-inset-bottom, 0px);
+  --pk-safe-l: env(safe-area-inset-left, 0px);
+  --pk-safe-r: env(safe-area-inset-right, 0px);
+  --pk-bar-h: 0px;
+}
+
+*,*::before,*::after{ box-sizing:border-box }
+
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
+
+html,body{ max-width:100%; overflow-x:hidden !important }
+
+img,svg,video,canvas,iframe{ max-width:100%; height:auto }
+
+table{ max-width:100% }
+
+h1,h2,h3,h4,h5,p,li,button,a,span,div,td,th{
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+}
+
+/* 제목이 잘리지 않고 줄바꿈되도록 (기존 페이지의 nowrap+ellipsis 해제) */
+h1,h2,h3,
+.titlewrap h1,.titles h1,.title h1,.header h1,header h1,.site-header h1,
+.qhead h2,.qHead h2,.brand-title{
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  line-height:1.28;
+}
+
+/* 터치 대상 최소 크기 확보 */
+button,select,input,a.pk-btn{ touch-action:manipulation }
+
+/* 제목 줄바꿈으로 헤더가 커져도 아래 요소를 덮지 않도록
+   (flex 아이템인 헤더는 height가 아니라 flex-basis가 높이를 잡으므로 함께 해제) */
+header,.header,.site-header,.top,.topbar,.titlebar{
+  flex:0 0 auto !important;
+  height:auto !important;
+  min-height:0 !important;
+}
+
+/* ── 상단 홈 바 ───────────────────────────────────────────── */
+.pk-topbar{
+  position:sticky; top:0; z-index:99990;
+  display:flex; align-items:center; gap:10px;
+  padding:8px calc(12px + var(--pk-safe-r)) 8px calc(12px + var(--pk-safe-l));
+  background:rgba(6,16,24,.94);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.14);
+  font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
+}
+.pk-home{
+  display:inline-flex; align-items:center; gap:7px;
+  min-height:40px; padding:9px 15px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;
+  background:linear-gradient(135deg,#fff36e,#9bffe8);
+  color:#06201d !important; text-decoration:none !important;
+  font-weight:800; font-size:14px; letter-spacing:-.02em;
+  white-space:nowrap; cursor:pointer;
+}
+.pk-home:hover{ filter:brightness(1.05) }
+.pk-brand{
+  flex:none; display:inline-flex; align-items:center;
+  padding:4px 12px; border-left:1px solid rgba(255,255,255,.18);
+  text-decoration:none;
+}
+.pk-brand img{
+  display:block; height:34px; width:auto;
+  background:#fff; border-radius:8px; padding:4px 8px;
+}
+.pk-topbar .pk-label{
+  min-width:0; flex:1;
+  color:#e9f3f7; font-weight:700; font-size:13px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.pk-topbar .pk-course{
+  display:inline-flex; align-items:center; gap:6px;
+  min-height:40px; padding:9px 14px; border:0; border-radius:999px;
+  background:linear-gradient(135deg,#13b98b,#0b8d72);
+  color:#fff; font-weight:800; font-size:14px; white-space:nowrap; cursor:pointer;
+}
+.pk-topbar .pk-course:hover{ filter:brightness(1.06) }
+
+/* 기존 페이지에 있던 중복 버튼 숨김 */
+.series-home-btn, .rc-fab, .course-fab{ display:none !important }
+
+/* ── 권장과목 시트 ────────────────────────────────────────── */
+.pk-dim{
+  position:fixed; inset:0; z-index:99994;
+  background:rgba(2,10,14,.6);
+  backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+  display:none;
+}
+.pk-dim.open{ display:block }
+
+.pk-sheet{
+  position:fixed; z-index:99995;
+  right:22px; bottom:22px;
+  width:min(560px, calc(100vw - 32px));
+  max-height:min(78vh, 760px);
+  display:none; grid-template-rows:auto auto minmax(0,1fr);
+  background:#f7fbfa; color:#10231f;
+  border:1px solid rgba(16,74,63,.18); border-radius:24px;
+  box-shadow:0 28px 80px rgba(0,0,0,.4);
+  overflow:hidden;
+  font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+.pk-sheet.open{ display:grid }
+.pk-sheet-head{
+  display:flex; align-items:flex-start; gap:12px;
+  padding:16px 16px 14px;
+  background:linear-gradient(135deg,#0b3f36,#0b6755); color:#fff;
+}
+.pk-sheet-head h2{ margin:0; font-size:19px; letter-spacing:-.03em }
+.pk-sheet-head p{ margin:5px 0 0; font-size:12px; line-height:1.5; color:#c9e8dd; font-weight:600 }
+.pk-sheet-close{
+  flex:none; width:36px; height:36px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.14);
+  color:#fff; font-size:20px; line-height:1; cursor:pointer;
+}
+.pk-sheet-ctrl{
+  display:grid; grid-template-columns:1fr 1fr; gap:8px;
+  padding:12px 14px; background:#fff; border-bottom:1px solid #dde9e5;
+}
+.pk-sheet-ctrl label{ display:block; margin:0 0 4px 3px; font-size:11px; font-weight:800; color:#54756c }
+.pk-sheet-ctrl select,.pk-sheet-ctrl input{
+  width:100%; height:42px; padding:0 11px;
+  border:1px solid #cbdcd6; border-radius:12px; background:#f9fcfb;
+  font:inherit; font-weight:700; color:#18362f; outline:none;
+}
+.pk-sheet-ctrl input{ grid-column:1/-1 }
+.pk-sheet-ctrl select:focus,.pk-sheet-ctrl input:focus{ border-color:#0b6755; box-shadow:0 0 0 3px rgba(11,103,85,.14) }
+.pk-sheet-body{ overflow:auto; -webkit-overflow-scrolling:touch; padding:12px 14px 18px; background:linear-gradient(#f7fbfa,#eef6f3) }
+.pk-count{ margin:0 2px 9px; font-size:12px; font-weight:800; color:#63807a }
+.pk-item{
+  background:#fff; border:1px solid #dde9e5; border-radius:16px;
+  padding:14px 15px; margin-bottom:9px; box-shadow:0 6px 16px rgba(20,80,65,.05);
+}
+.pk-item h3{ margin:0 0 8px; font-size:16px; letter-spacing:-.03em }
+.pk-badges{ display:flex; flex-wrap:wrap; gap:5px; margin-bottom:9px }
+.pk-badge{ display:inline-flex; padding:4px 8px; border-radius:999px; font-size:11px; font-weight:800; background:#e7f7f1; color:#08755d }
+.pk-row{ display:grid; grid-template-columns:64px minmax(0,1fr); gap:8px; padding:7px 0; border-top:1px solid #eef3f1; font-size:13px; line-height:1.55 }
+.pk-row b{ color:#55706a; font-weight:800 }
+.pk-row span{ font-weight:600; color:#1e332e }
+.pk-note{ margin-top:9px; padding:9px 10px; background:#fffbe8; border:1px solid #f2e4a8; border-radius:12px; font-size:12px; line-height:1.55; color:#5c4a12; white-space:pre-line }
+.pk-empty{ padding:34px 18px; text-align:center; background:#fff; border:1px dashed #cbdcd6; border-radius:16px; color:#70867e; font-weight:700; line-height:1.7 }
+.pk-src{ font-size:11px; line-height:1.5; color:#5b6d78; background:#edf8ff; border:1px solid #cfeefc; border-radius:12px; padding:9px 11px; margin-bottom:10px; font-weight:700 }
+
+/* ── 태블릿 (≤1100px) ─────────────────────────────────────── */
+@media (max-width:1100px){
+  html,body{
+    height:auto !important; min-height:100% !important;
+    overflow-y:auto !important; position:static !important;
+  }
+  body{ overflow:auto !important }
+
+  .main,.app,main,.view,.panel,.section,.reading{
+    height:auto !important; min-height:0 !important; max-height:none !important;
+    overflow:visible !important;
+  }
+  .theater{
+    display:flex !important; flex-direction:column !important;
+    height:auto !important; max-height:none !important; gap:12px !important;
+  }
+  .theater>*,.queue,.stage,.screen,.analysis{
+    width:100% !important; min-width:0 !important; max-width:100% !important;
+    grid-column:auto !important; grid-row:auto !important;
+  }
+  .queue{ order:1 !important; height:auto !important; max-height:290px !important }
+  .qlist,.qList,.caseList{ max-height:210px !important; overflow-y:auto !important }
+  .stage,.screen{ order:2 !important; height:62vh !important; min-height:420px !important; max-height:700px !important }
+  .analysis,.rPanel,.script{ order:3 !important; height:auto !important; max-height:none !important; overflow:visible !important }
+  .analysis .body,.analysisBody,.aBody{ height:auto !important; max-height:none !important; overflow:visible !important }
+  .hero,.gridcards,.metrics,.grid,.detail{ grid-template-columns:1fr !important }
+
+  .pk-sheet{
+    right:0; bottom:0; left:0;
+    width:100%; max-height:86dvh;
+    border-radius:22px 22px 0 0;
+    padding-bottom:var(--pk-safe-b);
+  }
+}
+
+/* ── 휴대폰 (≤760px) ──────────────────────────────────────── */
+@media (max-width:760px){
+  .pk-topbar{ padding:7px 10px; gap:7px }
+  .pk-home,.pk-topbar .pk-course{ font-size:13px; padding:8px 12px; min-height:38px }
+  .pk-topbar .pk-label{ display:none }
+  .pk-brand{ flex:1; justify-content:center; padding:2px 6px; border-left:0; min-width:0 }
+  .pk-brand img{ height:28px; max-width:100% }
+
+  .header,.site-header,header,.top,.topbar{
+    height:auto !important; min-height:0 !important;
+    padding:12px 12px !important; gap:9px !important;
+    flex-wrap:wrap !important;
+  }
+  h1{ font-size:clamp(19px,5.4vw,26px) !important; white-space:normal !important;
+      overflow:visible !important; text-overflow:clip !important; line-height:1.25 !important }
+  .badge,.viewer-note{ display:none !important }
+  .tabs,.nav{ height:auto !important; padding:9px 10px !important; flex-wrap:wrap !important; gap:6px !important }
+  .tab,.tabs button,.nav button{
+    padding:9px 13px !important; font-size:13px !important;
+    min-height:40px !important; white-space:normal !important;
+  }
+  .main{ padding:10px !important }
+  .reading{ padding:16px !important; border-radius:20px !important }
+  .h2,.atitle{ font-size:23px !important; line-height:1.2 !important }
+  p,li{ font-size:15px !important; line-height:1.68 !important }
+  .num{ font-size:34px !important }
+  .stage,.screen{ height:56vh !important; min-height:320px !important }
+  .stagebar{ height:auto !important; flex-wrap:wrap !important; padding:8px 10px !important; gap:6px !important }
+  .stagebar strong{ flex:1 1 100% !important; font-size:14px !important }
+  .controls{ display:flex !important; flex-wrap:wrap !important; gap:5px !important; width:100% !important }
+  .controls button{ margin:0 !important; padding:8px 11px !important; font-size:12px !important; min-height:38px !important; flex:1 1 auto }
+  .viewer{ padding:10px !important }
+  .qhead,.qHead{ height:auto !important; padding:14px !important }
+  .qhead h2{ font-size:20px !important }
+  .queue{ max-height:250px !important }
+  .qlist,.qList,.caseList{ max-height:180px !important; padding:10px !important }
+
+  .pk-sheet-ctrl{ grid-template-columns:1fr; padding:10px 12px }
+  .pk-sheet-ctrl input{ grid-column:auto }
+  .pk-sheet-body{ padding:10px 12px 16px }
+  .pk-row{ grid-template-columns:58px minmax(0,1fr); font-size:12.5px }
+  .pk-sheet-head h2{ font-size:17px }
+}
+
+/* ── 아주 좁은 화면 ───────────────────────────────────────── */
+@media (max-width:380px){
+  .pk-home span.pk-word{ display:none }
+  .pk-topbar .pk-course span.pk-word{ display:none }
+  .pk-brand img{ height:24px }
+}
+
+/* ── 데스크톱 유지 ────────────────────────────────────────── */
+@media (min-width:1101px){
+  .theater>*,.queue,.stage,.analysis{ min-width:0; min-height:0 }
+  .qlist,.qList,.caseList,.analysis .body{ overflow-y:auto }
+}
+
+/* 인쇄 */
+@media print{
+  .pk-topbar,.pk-sheet,.pk-dim{ display:none !important }
+  html,body{ height:auto !important; overflow:visible !important }
+}

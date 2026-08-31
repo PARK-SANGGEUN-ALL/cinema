@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="ko" data-uni="한양대 ERICA" data-home="../index.html">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="모두의진학">
+<meta property="og:title" content="한양대 ERICA편 · 학생부종합전형 사례분석 몰입 극장">
+<meta property="og:description" content="한양대 ERICA 학생부종합전형 가이드북 원문을 펼쳐 평가 기준과 실제 사례를 함께 읽습니다.">
+<meta property="og:image" content="https://USERNAME.github.io/REPO/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="한양대 ERICA편 · 학생부종합전형 사례분석 몰입 극장">
+<meta name="twitter:image" content="https://USERNAME.github.io/REPO/assets/og-image.jpg">
+<link rel="stylesheet" href="../assets/page-kit.css">
+
+<meta charset="UTF-8" />
+<title>모두의 학생부종합전형 가이드북 사례분석 몰입 극장(한양대 ERICA편)</title>
+<style>
+:root{
+  --bg:#f4fbff;
+  --deep:#08365d;
+  --deep2:#0b4d7d;
+  --point:#ffcf35;
+  --point2:#13b6c8;
+  --mint:#dff9f8;
+  --paper:#fffdf4;
+  --ink:#13202b;
+  --line:rgba(8,54,93,.16);
+  --shadow:0 24px 70px rgba(8,54,93,.18);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Pretendard, "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 5%, rgba(255,207,53,.25), transparent 28%),
+    radial-gradient(circle at 90% 0%, rgba(19,182,200,.22), transparent 30%),
+    linear-gradient(135deg,#f7fbff 0%,#eefaff 48%,#fff9de 100%);
+  overflow-x:hidden;
+}
+.topbar{
+  position:sticky; top:0; z-index:50;
+  min-height:126px;
+  background:linear-gradient(115deg,#041f3b 0%,#07517d 55%,#159eac 100%);
+  color:white;
+  box-shadow:0 10px 40px rgba(2,28,52,.22);
+  border-bottom:1px solid rgba(255,255,255,.22);
+}
+.header{
+  display:grid; grid-template-columns:58px 1fr auto; gap:18px;
+  align-items:center; padding:22px 34px 12px;
+}
+.logo{
+  width:52px;height:52px;border-radius:18px;
+  background:linear-gradient(135deg,#fff27b,#a8fff2);
+  color:#073b63;font-weight:900;font-size:27px;
+  display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.22);
+}
+h1{
+  margin:0; font-size:clamp(28px,3.1vw,52px); line-height:1.02; letter-spacing:-.055em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.copy{
+  margin-top:8px; display:inline-flex; align-items:center; padding:8px 20px;
+  border-radius:999px; background:white; color:#082d4c; font-weight:900;
+  box-shadow:0 8px 22px rgba(0,0,0,.14);
+}
+.pill{
+  padding:13px 24px;border-radius:999px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.35);font-weight:900;white-space:nowrap;
+}
+.tabs{
+  display:flex;gap:12px;padding:0 34px 14px;
+}
+.tab{
+  border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.18);
+  color:white; font-weight:900; border-radius:999px; padding:14px 30px;
+  cursor:pointer; transition:.25s ease;
+}
+.tab.active{background:linear-gradient(135deg,#ffe76a,#ffd044); color:#052d4d; box-shadow:0 12px 32px rgba(255,207,53,.33);}
+.section{display:none; padding:28px 34px 42px; animation:fade .45s ease both}
+.section.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+.eval-hero{
+  border-radius:34px; padding:34px;
+  background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,252,220,.9));
+  box-shadow:var(--shadow); border:1px solid rgba(8,54,93,.13);
+}
+.eyebrow{font-weight:1000;color:#007f91;letter-spacing:.08em;margin-bottom:10px}
+.big{font-size:clamp(34px,4vw,64px);line-height:1.05;letter-spacing:-.055em;margin:0 0 18px}
+.lead{font-size:20px;line-height:1.8;font-weight:700;color:#1b3547;max-width:1120px}
+.mark{background:linear-gradient(transparent 55%,rgba(255,207,53,.65) 0);font-weight:1000}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.card{
+  background:rgba(255,255,255,.86); border:1px solid var(--line); border-radius:24px; padding:22px;
+  box-shadow:0 14px 34px rgba(8,54,93,.08);
+}
+.card h3{margin:0 0 10px;font-size:21px;color:#073b63}
+.card p{margin:0;font-size:16px;line-height:1.65;font-weight:700;color:#345}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.bar-card{padding:22px;border-radius:24px;background:white;border:1px solid var(--line)}
+.score{font-size:56px;font-weight:1000;color:#057a8d;letter-spacing:-.05em}
+.track{height:14px;border-radius:999px;background:#e4eef2;overflow:hidden;margin:10px 0 12px}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0a73b8,#13b6c8,#ffcf35)}
+.theater{
+  height:calc(100vh - 126px);
+  min-height:700px;
+  display:grid; grid-template-columns:300px minmax(540px,1fr) 420px; gap:18px;
+  overflow:hidden;
+}
+.queue,.screen,.analysis{
+  border:1px solid rgba(8,54,93,.16); border-radius:28px; background:rgba(255,255,255,.86);
+  box-shadow:0 20px 54px rgba(8,54,93,.15); overflow:hidden;
+}
+.queue{display:flex;flex-direction:column;background:linear-gradient(180deg,#073b63,#0a567f)}
+.q-head{padding:24px;color:white;border-bottom:1px solid rgba(255,255,255,.18)}
+.q-head h2{margin:0 0 10px;font-size:28px;letter-spacing:-.04em}
+.q-head p{margin:0;font-weight:800;line-height:1.55;color:#dff9ff}
+.q-list{overflow-y:auto;padding:16px;height:100%}
+.q-item{
+  width:100%; text-align:left; border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.12); color:white; border-radius:22px; padding:18px; margin-bottom:12px; cursor:pointer;
+  transition:.2s ease; font-weight:900;
+}
+.q-item:hover{transform:translateX(4px);background:rgba(255,255,255,.2)}
+.q-item.active{background:linear-gradient(135deg,#fff8bc,#dffff7);color:#062f4c;border-color:#fff}
+.q-item .mini{display:inline-flex;padding:6px 12px;border-radius:999px;background:#c8fff0;color:#006d76;font-size:12px;font-weight:1000;margin-bottom:8px}
+.q-item .name{font-size:18px;line-height:1.35}
+.screen{background:linear-gradient(180deg,#061422,#0a2334); color:white; display:grid; grid-template-rows:58px 1fr}
+.screen-top{display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.screen-title{font-size:17px;font-weight:1000}
+.controls{display:flex;gap:8px}
+.controls button{
+  border:0;border-radius:999px;background:white;color:#0c2c43;font-weight:1000;padding:10px 16px;cursor:pointer;
+}
+.controls button.primary{background:#ffdf4c}
+.stage{position:relative;margin:16px;border-radius:22px;background:#111;overflow:auto;border:12px solid #111;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.page-stack{display:flex; flex-direction:column; gap:18px; align-items:center; padding:18px; transform-origin:top center; transition:.2s ease}
+.page-img{width:min(100%,980px); border-radius:12px; box-shadow:0 14px 45px rgba(0,0,0,.35); background:white}
+.float-tag{
+  position:absolute;left:28px;top:28px;background:#ffe66f;color:#072f4b;border-radius:999px;padding:11px 18px;font-weight:1000;
+  box-shadow:0 14px 30px rgba(0,0,0,.2);z-index:3;
+}
+.analysis{background:#f8fffc;display:grid;grid-template-rows:auto 1fr}
+.a-head{padding:24px 24px 18px;background:linear-gradient(135deg,#efffff,#fff9dc);border-bottom:1px solid var(--line)}
+.tags{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.tag{padding:8px 13px;border-radius:999px;background:#ddfff4;color:#00747b;font-weight:1000;font-size:13px}
+.tag.warn{background:#fff2b4;color:#845400}
+.a-head h2{margin:0;font-size:30px;line-height:1.18;letter-spacing:-.04em;color:#071f34}
+.a-body{overflow-y:auto;padding:20px 24px 30px}
+.quote{
+  border-left:8px solid var(--point2); background:#eafff8; border-radius:20px; padding:20px; font-size:19px; line-height:1.75; font-weight:900;
+  margin-bottom:18px;
+}
+.point{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 10px 20px rgba(8,54,93,.06)}
+.point h3{margin:0 0 8px;color:#007a87}
+.point p{margin:0;line-height:1.7;font-weight:700}
+.lesson{background:#fff4bd;border:1px solid #f4cc34;border-radius:20px;padding:16px;margin-top:16px}
+.lesson b{display:inline-flex;background:white;border-radius:999px;padding:7px 12px;margin:0 8px 8px 0;color:#073b63}
+@media(max-width:1200px){
+  .theater{grid-template-columns:260px 1fr; grid-template-rows:1fr 360px; height:auto}
+  .analysis{grid-column:1/-1}
+}
+@media(max-width:800px){
+  .header{grid-template-columns:44px 1fr; padding:16px}
+  .pill{display:none}
+  h1{font-size:25px;white-space:normal}
+  .tabs{padding:0 16px 12px}
+  .section{padding:16px}
+  .grid,.bars{grid-template-columns:1fr}
+  .theater{display:block;height:auto}
+  .queue,.screen,.analysis{margin-bottom:16px}
+  .queue{height:330px}
+  .screen{height:620px}
+}
+</style>
+
+<style id="modu-final-responsive">
+ *{box-sizing:border-box}
+ html,body{margin:0;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ img,svg,canvas,video{max-width:100%}
+ h1,h2,h3,h4,p,li,button,a,.title,.copy,.lead,.desc{
+   overflow-wrap:anywhere;word-break:keep-all
+ }
+
+ /* PC: 대학별 원래 극장 구성을 최대한 유지 */
+ @media (min-width:1101px){
+   html,body{height:100%;overflow:hidden}
+   .main,.app{min-height:0}
+   .theater{min-width:0}
+   .theater>*,
+   .queue,.stage,.screen,.analysis,.rPanel,.script{min-width:0;min-height:0}
+   .qList,.caseList,.analysisBody,.analysis-body,.aBody,.rBody,.scriptBody{overflow-y:auto}
+   .stage img,.screen img,.viewer img,.viewport img{max-width:100%;height:auto;object-fit:contain}
+ }
+
+ /* 태블릿 이하: 고정 3열을 완전히 해제 */
+ @media (max-width:1100px){
+   html,body{
+     width:100%!important;height:auto!important;min-height:100%!important;
+     overflow-x:hidden!important;overflow-y:auto!important
+   }
+   body{position:static!important}
+   header,.top,.header,.topbar{
+     width:100%!important;height:auto!important;min-height:0!important;max-height:none!important
+   }
+   .main,.app,main{
+     width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+     overflow:visible!important
+   }
+   .view,.panel,.section,.eval,.reading,.evalWrap{
+     width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+     overflow:visible!important
+   }
+   .view.active{display:block!important}
+
+   .theater{
+     display:flex!important;flex-direction:column!important;
+     width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+     overflow:visible!important;gap:12px!important;padding:10px!important
+   }
+   .theater>*,
+   .queue,.stage,.screen,.analysis,.rPanel,.script{
+     flex:none!important;grid-column:auto!important;grid-row:auto!important;
+     width:100%!important;min-width:0!important;max-width:100%!important;
+     margin-left:0!important;margin-right:0!important
+   }
+   .queue{
+     order:1!important;height:auto!important;min-height:0!important;max-height:300px!important;
+     overflow:hidden!important
+   }
+   .qHead{width:100%!important}
+   .qHead h2,.qHead p{white-space:normal!important}
+   .qList,.caseList,.qlist,.q-list{
+     width:100%!important;max-width:100%!important;max-height:220px!important;overflow-y:auto!important
+   }
+   .caseBtn,.case,.qItem,.q-item{width:100%!important;min-width:0!important}
+
+   .stage,.screen{
+     order:2!important;height:66dvh!important;min-height:480px!important;max-height:760px!important;
+     overflow:hidden!important
+   }
+   .viewer,.viewport,.screenBody,.stageBody{
+     width:100%!important;min-width:0!important;min-height:0!important;overflow:auto!important
+   }
+   .stage img,.screen img,.viewer img,.viewport img,.page-img{
+     display:block!important;width:auto!important;max-width:100%!important;height:auto!important;
+     margin-left:auto!important;margin-right:auto!important;object-fit:contain!important
+   }
+
+   .analysis,.rPanel,.script{
+     order:3!important;height:auto!important;min-height:0!important;max-height:none!important;
+     overflow:visible!important
+   }
+   .analysisBody,.analysis-body,.aBody,.rBody,.scriptBody{
+     height:auto!important;max-height:none!important;overflow:visible!important
+   }
+
+   .grid,.detail,.metrics,.metricGrid,.heroGrid,.readGrid,.readgrid{
+     grid-template-columns:1fr!important
+   }
+ }
+
+ /* 휴대폰 */
+ @media (max-width:720px){
+   html,body{font-size:16px!important}
+   header,.top,.header,.topbar{
+     padding:10px!important;gap:8px!important;grid-template-columns:44px minmax(0,1fr)!important
+   }
+   .note{display:none!important}
+   .titleRow,.titlewrap,.titleWrap,.titleBlock,.header-inner{
+     min-width:0!important;max-width:100%!important;flex-wrap:wrap!important
+   }
+   .title,.title h1,.titleBlock .title,h1{
+     max-width:100%!important;font-size:clamp(22px,7vw,30px)!important;line-height:1.22!important;
+     white-space:normal!important;overflow:visible!important;text-overflow:clip!important
+   }
+   .copy{white-space:normal!important;line-height:1.45!important}
+   .tabs,.nav{
+     grid-column:1/-1!important;width:100%!important;max-width:100%!important;
+     display:flex!important;flex-wrap:wrap!important;gap:7px!important
+   }
+   .tab,.tabs button,.nav button,.ctrl,.chip,button{
+     min-width:0!important;height:auto!important;min-height:40px!important;
+     white-space:normal!important;font-size:13px!important
+   }
+   .view{padding:8px!important}
+   .hero{padding:18px!important}
+   .queue{max-height:280px!important}
+   .qList,.caseList,.qlist,.q-list{max-height:205px!important}
+   .stage,.screen{height:60dvh!important;min-height:400px!important;max-height:620px!important}
+   .stageTop,.screenTop,.stagebar,.screen-top{
+     height:auto!important;min-height:52px!important;flex-wrap:wrap!important;gap:6px!important;padding:8px 10px!important
+   }
+   .tools{flex-wrap:wrap!important}
+   .tools button{padding:8px 10px!important}
+   .queue,.stage,.screen,.analysis,.rPanel,.script{border-radius:14px!important}
+ }
+ </style></head>
+<body>
+<header class="topbar">
+  <div class="header">
+    <div class="logo">H</div>
+    <div>
+      <h1>모두의 학생부종합전형 가이드북 사례분석 몰입 극장(한양대 ERICA편)</h1>
+      <div class="copy">Copyright@All Teachers</div>
+    </div>
+    <div class="pill">PDF 원문 기반 · 상담/연수 배포용</div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" onclick="showTab('eval', this)">평가 읽기</button>
+    <button class="tab" onclick="showTab('theater', this)">사례분석 몰입극장</button>
+  </nav>
+</header>
+
+<section id="eval" class="section active">
+  <div class="eval-hero">
+    <div class="eyebrow">ERICA ADMISSION READING MAP</div>
+    <h2 class="big">평가기준을 먼저 읽고,<br/>원문 사례를 해석합니다</h2>
+    <p class="lead">
+      한양대 ERICA 학생부종합전형은 학교생활기록부를 중심으로 지원자의 <span class="mark">학업역량, 진로역량, 공동체역량</span>을 종합적으로 살핍니다.
+      이 자료는 학생 상담에서 “어떤 기록이 평가요소와 연결되는가”를 한눈에 읽도록 만든 시리즈형 HTML입니다.
+    </p>
+    <div class="bars">
+      <div class="bar-card"><div>학업역량</div><div class="score">40</div><div class="track"><div class="fill" style="width:40%"></div></div><p>학업성취도, 학습태도, 수업 속 탐구 과정</p></div>
+      <div class="bar-card"><div>진로역량</div><div class="score">40</div><div class="track"><div class="fill" style="width:40%"></div></div><p>전공 관심, 과목 선택, 활동과 진로의 연결</p></div>
+      <div class="bar-card"><div>공동체역량</div><div class="score">20</div><div class="track"><div class="fill" style="width:20%"></div></div><p>협업, 소통, 책임감, 공동체 안의 역할 수행</p></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>서류형/면접형 운영 방식</h3><p>한양대 ERICA 학생부종합전형은 서류형과 면접형으로 나뉘며, 서류형은 학교생활기록부 기반 서류평가 100%, 면접형은 1단계 서류평가 후 2단계에서 면접평가가 반영됩니다.</p></div><div class="card"><h3>서류평가 비율</h3><p>가이드북의 2027학년도 평가항목은 학업역량 40%, 진로역량 40%, 공동체역량 20% 구조로 제시되어 있습니다.</p></div><div class="card"><h3>평가자료</h3><p>학교생활기록부가 핵심 평가자료이며, 학생의 학업 성취와 교과 활동, 진로 탐색, 공동체 경험을 종합적으로 읽습니다.</p></div><div class="card"><h3>상담에서 읽는 순서</h3><p>성적표 → 세특 → 창체 → 행동특성의 순서가 아니라, 학생의 관심·탐구·역할·성장 흐름이 연결되는지를 먼저 확인하는 것이 좋습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="theater" class="section">
+  <div class="theater">
+    <aside class="queue">
+      <div class="q-head">
+        <h2>사례 큐시트</h2>
+        <p>목록만 독립 스크롤됩니다. 사례를 누르면 중앙 원문과 우측 해설이 함께 바뀝니다.</p>
+      </div>
+      <div class="q-list" id="caseList"></div>
+    </aside>
+    <main class="screen">
+      <div class="screen-top">
+        <div class="screen-title" id="screenTitle">원문 극장</div>
+        <div class="controls">
+          <button class="primary" onclick="openBig()">원문 크게 보기</button>
+          <button onclick="zoom(0.1)">확대 +</button>
+          <button onclick="zoom(-0.1)">축소 -</button>
+          <button onclick="resetZoom()">원위치</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="float-tag" id="floatTag">원문 p.</div>
+        <div class="page-stack" id="pageStack"></div>
+      </div>
+    </main>
+    <aside class="analysis">
+      <div class="a-head">
+        <div class="tags" id="tags"></div>
+        <h2 id="aTitle"></h2>
+      </div>
+      <div class="a-body">
+        <div class="quote" id="leadBox"></div>
+        <div id="points"></div>
+        <div class="lesson" id="lesson"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+const cases = [{"id": "academic", "label": "학업역량 · 원문 p.23-24", "title": "LIONS자율전공학부(자연계열) · 학업역량 사례", "badge": "평가 예시", "page": "p.23-24", "img": "../img/hanyang-erica-01.jpg", "extra": "../img/hanyang-erica-02.jpg", "tags": ["학업역량", "성취도", "세특·탐구", "학습태도"], "lead": "교과 성취도와 세부능력 및 특기사항을 통해 대학 학업 수행에 필요한 학업역량을 읽는 사례입니다.", "cards": [["원문에서 먼저 볼 장면", "교과 성취도 표만 보는 것이 아니라, 세부능력 및 특기사항에 적힌 수업 참여 태도와 탐구 과정이 함께 읽힙니다."], ["사정관 관점", "성적의 높고 낮음만으로 판단하지 않고, 수업에서 개념을 어떻게 이해하고 적용했는지, 자기주도적 학습 태도가 드러나는지를 함께 봅니다."], ["상담 포인트", "학생에게 ‘어떤 과목에서 성취가 높았는가’보다 ‘그 과목에서 어떤 질문을 만들고 어떤 방식으로 해결했는가’를 말하게 하면 좋습니다."]], "lesson": ["학업역량은 점수만이 아니라 수업 속 사고와 탐구 흔적까지 함께 읽힌다.", "세특 문장 속 개념 이해, 적용, 확장 표현을 상담 질문으로 바꾸면 좋다."]}, {"id": "career", "label": "진로역량 · 원문 p.25-26", "title": "컴퓨터학부 · 진로역량 사례", "badge": "평가 예시", "page": "p.25-26", "img": "../img/hanyang-erica-03.jpg", "extra": "../img/hanyang-erica-04.jpg", "tags": ["진로역량", "전공탐색", "과목선택", "활동연결"], "lead": "지원 학과와 관련된 과목 이수, 탐구활동, 활동 간 연결을 통해 진로역량을 읽는 사례입니다.", "cards": [["원문에서 먼저 볼 장면", "수학·과학·정보 관련 과목 이수와 세특, 자율·동아리·진로활동이 분리되지 않고 컴퓨터 분야 관심으로 이어지는지 확인합니다."], ["사정관 관점", "지원 전공에 대한 단순 흥미보다, 관련 지식을 배우고 적용하며 문제를 해결한 경험이 누적되어 있는지를 봅니다."], ["상담 포인트", "학생에게 ‘컴퓨터학부에 관심 있어요’가 아니라 ‘어떤 문제를 코딩·데이터·알고리즘으로 해결해 보았는가’를 말하게 해야 합니다."]], "lesson": ["진로역량은 전공명 반복이 아니라 관련 교과·활동·탐구가 한 방향으로 연결되는 힘이다.", "지원 학과와 관련된 경험을 시간순 흐름으로 말하게 하면 상담 효과가 높다."]}, {"id": "community", "label": "공동체역량 · 원문 p.27-29", "title": "광고홍보학과 · 공동체역량 사례", "badge": "평가 예시", "page": "p.27-29", "img": "../img/hanyang-erica-05.jpg", "extra": "../img/hanyang-erica-06.jpg", "tags": ["공동체역량", "협업", "소통", "역할수행"], "lead": "협업과 의사소통, 역할 수행, 공동체 안에서의 태도를 통해 공동체역량을 읽는 사례입니다.", "cards": [["원문에서 먼저 볼 장면", "활동의 결과보다 협업 과정에서 어떤 역할을 맡았고, 갈등을 어떻게 조율했는지, 타인의 의견을 어떻게 반영했는지를 확인합니다."], ["사정관 관점", "봉사나 리더 활동의 ‘횟수’보다 공동체 목표를 위해 책임 있게 행동한 구체 장면을 중요하게 읽습니다."], ["상담 포인트", "학생에게 ‘리더였어요’보다 ‘팀에서 어떤 문제가 있었고, 내가 어떻게 조율했는가’를 말하게 하는 것이 좋습니다."]], "lesson": ["공동체역량은 착함의 기록이 아니라 역할·책임·소통의 구체성으로 읽힌다.", "학생 상담에서는 협업 경험을 ‘상황→역할→조율→변화’ 순서로 풀어내게 한다."]}];
+let current = 0;
+let scale = 1;
+
+function showTab(id, el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+function renderList(){
+  const list=document.getElementById('caseList');
+  list.innerHTML=cases.map((c,i)=>`
+    <button class="q-item ${i===current?'active':''}" onclick="setCase(${i})">
+      <span class="mini">${c.badge} · ${c.page}</span>
+      <div class="name">${c.title}</div>
+    </button>`).join('');
+}
+function setCase(i){
+  current=i; scale=1;
+  const c=cases[i];
+  renderList();
+  document.getElementById('screenTitle').textContent=c.label;
+  document.getElementById('floatTag').textContent=`${c.badge} / 원문 ${c.page}`;
+  document.getElementById('pageStack').style.transform='scale(1)';
+  document.getElementById('pageStack').innerHTML=`<img class="page-img" loading="eager" decoding="sync" src="${c.img}">`+(c.extra?`<img class="page-img" loading="eager" decoding="sync" src="${c.extra}">`:'');
+  document.getElementById('tags').innerHTML=`<span class="tag warn">${c.badge}</span>`+c.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('aTitle').textContent=c.title;
+  document.getElementById('leadBox').textContent=c.lead;
+  document.getElementById('points').innerHTML=c.cards.map((p,idx)=>`<div class="point"><h3>${idx+1}. ${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+  document.getElementById('lesson').innerHTML='<b>원포인트 1</b>'+c.lesson[0]+'<br><br><b>원포인트 2</b>'+c.lesson[1];
+}
+function zoom(delta){
+  scale=Math.max(.7,Math.min(1.8,scale+delta));
+  document.getElementById('pageStack').style.transform=`scale(${scale})`;
+}
+function resetZoom(){
+  scale=1;
+  const st=document.getElementById('stage');
+  st.scrollTop=0; st.scrollLeft=0;
+  document.getElementById('pageStack').style.transform='scale(1)';
+}
+function openBig(){
+  const target=document.getElementById('stage');
+  if(target.requestFullscreen){
+    target.requestFullscreen().catch(()=>zoom(.35));
+  }else{
+    zoom(.35);
+    target.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+renderList(); setCase(0);
+</script>
+
+<script id="allteachers-unified-theater-init">
+(function(){
+ function openTheaterDefault(){
+   try{
+     const buttons=[...document.querySelectorAll('button,.tab')];
+     const target=buttons.find(b=>/사례분석\s*몰입극장/.test((b.textContent||'').trim()));
+     if(target && !target.classList.contains('active')) target.click();
+   }catch(e){}
+ }
+ function normalize(){
+   document.documentElement.style.overflow='auto';
+   document.body.style.overflow='auto';
+   const t=document.querySelector('.theater');
+   if(t) t.setAttribute('data-unified-layout','true');
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>{normalize();setTimeout(openTheaterDefault,80)});
+ else {normalize();setTimeout(openTheaterDefault,80)}
+ window.addEventListener('resize',normalize,{passive:true});
+})();
+</script>
+
+<script src="../assets/courses.js"></script>
+<script src="../assets/page-kit.js"></script>
+</body>
+</html>
