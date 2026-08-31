@@ -52,7 +52,9 @@
     /* ---------- 큐시트 ---------- */
     function renderQueue() {
       listEl.innerHTML = CASES.map(function (c, i) {
+        var kind = c.kind || 'guide';
         return '<button type="button" class="t-case" data-i="' + i + '" aria-current="' + (i === current) + '">' +
+          '<span class="t-kind is-' + kind + '">' + esc(c.kindLabel || '') + '</span>' +
           '<span class="t-pill">' + esc(c.label) + '</span>' +
           '<span class="t-pill">' + esc(c.page) + '</span>' +
           '<b>' + esc(c.dept) + '<br>' + esc(c.title) + '</b>' +
@@ -82,6 +84,7 @@
       }
 
       $('tTags').innerHTML =
+        '<span class="t-kind is-' + (c.kind || 'guide') + '">' + esc(c.kindLabel || '') + '</span>' +
         '<span class="t-tag is-key">' + esc(c.label) + '</span>' +
         (c.metric ? '<span class="t-tag">' + esc(c.metric) + '</span>' : '') +
         '<span class="t-tag">' + esc(c.page) + '</span>' +

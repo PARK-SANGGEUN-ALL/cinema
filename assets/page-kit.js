@@ -10,6 +10,24 @@
 
   var UNI = (document.documentElement.getAttribute('data-uni') || '').trim();
   var HOME = document.documentElement.getAttribute('data-home') || '../index.html';
+  var STATUS = (document.documentElement.getAttribute('data-status') || '').trim();
+  var STATUS_NOTE = (document.documentElement.getAttribute('data-note') || '').trim();
+
+  var TAIL = { 'case':'사례분석 몰입극장', 'example':'기재 예시 극장',
+               'story':'합격 수기 극장', 'none':'평가 기준 원문 극장' };
+  var LABEL_TAIL = (document.documentElement.getAttribute('data-tab') || '').trim()
+                   || TAIL[STATUS] || '사례분석 몰입극장';
+
+  var STATUS_TEXT = {
+    'case': ['ok', '이 가이드북에는 <b>실제 평가사례가 수록</b>되어 있습니다.',
+             '대학이 실제 지원자의 학생부를 놓고 평가한 기록입니다.'],
+    'example': ['warn', '이 가이드북에는 <b>실제 평가사례가 없습니다.</b>',
+             '대학이 만든 학생부 기재 예시입니다. 실제 지원자의 기록이 아닙니다.'],
+    'story': ['warn', '이 가이드북에는 <b>실제 평가사례가 없습니다.</b>',
+             '합격생 수기·인터뷰이므로 평가 결과가 아닌 준비 과정 참고자료로 봐 주세요.'],
+    'none': ['none', '이 가이드북에는 <b>학생부 사례가 수록되어 있지 않습니다.</b>',
+             '아래는 대학이 제시한 평가 기준 원문입니다.']
+  };
 
   /* 사이트 표기명 → COURSE_DATA 대학명 매핑 */
   var ALIAS = {
@@ -62,6 +80,26 @@
   }
 
   function init() {
+    /* ---------- 0. 후순위 보정 스타일 ----------
+       page-kit.css 는 <head> 앞쪽에 들어가 각 페이지의 자체 <style> 에 밀리므로,
+       레이아웃 깨짐을 막는 규칙만 문서 맨 뒤에 다시 주입해 우선순위를 확보한다. */
+    var fix = document.createElement('style');
+    fix.id = 'pk-late-fix';
+    fix.textContent =
+      /* 목록형 버튼은 내용만큼 늘어나야 글자가 다음 항목 위로 넘치지 않는다 */
+      '.caseBtn,.casebtn,.case,.qItem,.q-item,.t-case,.caseCard{' +
+        'height:auto !important;min-height:0 !important;overflow:visible !important;' +
+        'flex:0 0 auto !important;white-space:normal !important;}' +
+      /* 목록이 flex 컨테이너면 항목이 내용보다 작게 눌리지 않도록 */
+      '.qList,.qlist,.caseList,.q-list,.queue-list{overflow-y:auto !important;}' +
+      '.qList>*,.qlist>*,.caseList>*,.q-list>*,.queue-list>*{flex:0 0 auto !important;}' +
+      '.caseBtn *,.casebtn *,.qItem *,.t-case *{white-space:normal !important;overflow:visible !important;' +
+        'text-overflow:clip !important;height:auto !important;}' +
+      /* 헤더는 제목 줄수만큼 늘어나야 아래 요소를 덮지 않는다 */
+      'header,.header,.site-header,.top,.topbar{flex:0 0 auto !important;height:auto !important;min-height:0 !important;}' +
+      'h1,h2,h3{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}';
+    document.head.appendChild(fix);
+
     /* ---------- 3. 기존 중복 버튼/팝업 제거 ---------- */
     ['.series-home-btn', '.rc-fab', '.course-fab', '#rcWindow', '#courseDrawer', '#courseDim', '.rc-window'].forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (el) { el.remove(); });
@@ -75,9 +113,18 @@
       '<a class="pk-brand" href="' + esc(HOME) + '" aria-label="모두의진학 홈">' +
         '<img src="../assets/logo.png" alt="모두의진학" width="248" height="48" decoding="async">' +
       '</a>' +
-      '<div class="pk-label">' + esc(UNI ? UNI + '편 · 사례분석 몰입극장' : '사례분석 몰입극장') + '</div>' +
+      '<div class="pk-label">' + esc(UNI ? UNI + '편 · ' + LABEL_TAIL : LABEL_TAIL) + '</div>' +
       '<button type="button" class="pk-course">📚 <span class="pk-word">권장과목</span></button>';
     document.body.insertBefore(bar, document.body.firstChild);
+
+    /* ---------- 4-2. 자료 성격 고지 (기존 페이지용) ---------- */
+    if (STATUS && STATUS_TEXT[STATUS] && !document.querySelector('.t-notice')) {
+      var s = STATUS_TEXT[STATUS];
+      var nb = document.createElement('div');
+      nb.className = 'pk-notice is-' + s[0];
+      nb.innerHTML = '<em class="hd">' + s[1] + '</em><span>' + (STATUS_NOTE || s[2]) + '</span>';
+      bar.insertAdjacentElement('afterend', nb);
+    }
 
     /* ---------- 5. 권장과목 시트 ---------- */
     var dim = document.createElement('div');
@@ -191,7 +238,21 @@
 
     render();
 
-    /* ---------- 6. 뷰포트 메타 누락 보정 ---------- */
+    /* ---------- 6. 제작자 푸터 ---------- */
+    if (!document.querySelector('.pk-credit')) {
+      var cf = document.createElement('footer');
+      cf.className = 'pk-credit';
+      cf.innerHTML =
+        '<img src="../assets/logo.png" alt="모두의진학" width="248" height="48" decoding="async">' +
+        '<div class="pk-credit-txt">' +
+          '<b>Copyright@All Teachers</b>' +
+          '<span>IDEA COLLABORATION · (남양주) 다산고 이용휘 · (광명) 광문고 고승준<br>' +
+          'CINEMA DESIGN &amp; DEVELOPMENT · (춘천) 강원사대부고 박상근</span>' +
+        '</div>';
+      document.body.appendChild(cf);
+    }
+
+    /* ---------- 7. 뷰포트 메타 누락 보정 ---------- */
     if (!document.querySelector('meta[name="viewport"]')) {
       var mv = document.createElement('meta');
       mv.name = 'viewport';

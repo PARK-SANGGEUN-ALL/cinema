@@ -117,6 +117,36 @@ button{ cursor:pointer }
 
 .t-cards{ display:grid; grid-template-columns:1fr; gap:12px }
 
+/* ── 자료 성격 고지 ───────────────────────────────────────── */
+.t-notice{
+  display:block; margin:0 0 18px; padding:15px 17px;
+  border-radius:15px; border:1px solid; line-height:1.65;
+}
+.t-notice .hd{ display:block; font-style:normal; font-size:15.5px; font-weight:900; letter-spacing:-.03em; margin-bottom:6px }
+.t-notice b{ display:inline; font-weight:900 }
+.t-notice span{ display:block; font-size:14px; font-weight:600 }
+.t-notice.is-ok{ background:#eefaf3; border-color:#b6e6cd; color:#12503a }
+.t-notice.is-warn{ background:#fff8e6; border-color:#f0dca4; color:#6b4d09 }
+.t-notice.is-none{ background:#fdeeee; border-color:#f2c4c4; color:#7a2b2b }
+
+.t-qnotice{
+  margin-top:11px; padding:9px 11px; border-radius:11px;
+  font-size:12px; font-weight:800; line-height:1.55;
+}
+.t-qnotice.is-ok{ background:rgba(143,243,199,.18); color:#d8fff0 }
+.t-qnotice.is-warn{ background:rgba(255,224,120,.2); color:#fff2c9 }
+.t-qnotice.is-none{ background:rgba(255,140,140,.22); color:#ffe0e0 }
+
+.t-kind{
+  display:inline-block; margin:0 5px 6px 0; padding:4px 9px;
+  border-radius:7px; font-size:11px; font-weight:900; letter-spacing:-.02em;
+  white-space:nowrap; vertical-align:middle;
+}
+.t-kind.is-case{ background:#0f9d6b; color:#fff }
+.t-kind.is-example{ background:#c98a09; color:#fff }
+.t-kind.is-story{ background:#3f7fd0; color:#fff }
+.t-kind.is-guide{ background:#5d6f7d; color:#fff }
+
 /* ── 몰입극장 ─────────────────────────────────────────────── */
 .t-theater{ display:grid; grid-template-columns:1fr; gap:12px }
 

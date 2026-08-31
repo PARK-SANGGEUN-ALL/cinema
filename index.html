@@ -89,6 +89,16 @@ a{color:inherit}
   background:linear-gradient(135deg,#fff36e,#9bffe8);color:#06201d;
 }
 .cta button.ghost{background:transparent;border:1px solid rgba(255,255,255,.24);color:#eaf2f5}
+.makers{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.maker{
+  flex:1 1 300px;min-width:0;padding:15px 18px;border-radius:16px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+}
+.maker .role{
+  display:block;font-size:11px;font-weight:900;letter-spacing:.11em;
+  color:#8ff3c7;margin-bottom:7px;
+}
+.maker b{display:block;font-size:15px;font-weight:800;line-height:1.55;color:#eaf2f5;letter-spacing:-.03em}
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .stat{
   padding:13px 17px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);
@@ -114,6 +124,9 @@ a{color:inherit}
 }
 .filters button[aria-pressed="true"]{background:linear-gradient(135deg,#fff36e,#9bffe8);color:#06201d;border-color:transparent}
 
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:0 0 18px;padding:14px 16px;
+  border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);
+  font-size:12.5px;line-height:1.7;color:var(--muted);font-weight:700}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 .card{
   position:relative;display:flex;flex-direction:column;
@@ -125,6 +138,11 @@ a{color:inherit}
 .card .top{display:flex;align-items:center;gap:8px;margin-bottom:11px;flex-wrap:wrap}
 .ep{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:11px;font-weight:900;color:#dbe6ec}
 .theme{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900;background:var(--accent,#178dc2);color:#fff}
+.st{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900}
+.st.is-case{background:#0f9d6b;color:#fff}
+.st.is-example{background:#c98a09;color:#fff}
+.st.is-story{background:#3f7fd0;color:#fff}
+.st.is-none{background:#b04a4a;color:#fff}
 .new{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900;background:#fff06d;color:#2b2200}
 .card h3{margin:0;font-size:23px;font-weight:900;letter-spacing:-.045em}
 .card .eng{margin-top:4px;font-size:12px;font-weight:700;color:#8fa1ac}
@@ -140,6 +158,10 @@ a{color:inherit}
 .enter:hover{filter:brightness(1.05)}
 .empty{padding:56px 20px;text-align:center;border:1px dashed var(--line);border-radius:20px;color:var(--muted);font-weight:700;line-height:1.8}
 
+.credit{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.credit img{height:40px;width:auto;background:#fff;border-radius:10px;padding:5px 10px}
+.credit b{display:block;font-size:15px;font-weight:900;color:#e8f1f5;letter-spacing:-.035em}
+.credit span{display:block;margin-top:4px;font-size:12.5px;color:#8fa1ac;font-weight:700}
 .foot{padding:28px clamp(14px,4vw,60px) calc(40px + var(--safe-b));border-top:1px solid var(--line);color:#7e8f9a;font-size:12.5px;line-height:1.8;font-weight:600}
 
 /* ── 권장과목 시트 ── */
@@ -196,7 +218,9 @@ a{color:inherit}
   .logo{height:34px;padding:4px 8px;border-radius:9px}
   .brand{gap:10px}
   .brand h1{font-size:13px;line-height:1.35}
-  .cr{display:none}
+  .maker{flex:1 1 100%;padding:13px 15px}
+  .maker b{font-size:14px}
+  .cr{margin-top:3px;padding:3px 9px;font-size:10px}
   .hd-btn{padding:9px 13px;font-size:13px}
   .hero{padding:26px 14px 32px}
   .hero h2{margin:16px 0 12px}
@@ -208,9 +232,10 @@ a{color:inherit}
   .rw{grid-template-columns:58px minmax(0,1fr);font-size:12.5px}
 }
 @media (max-width:420px){
-  .brand .tt{display:none}
+  .brand h1{display:none}
   .brand{flex:0 1 auto}
   .logo{height:32px}
+  .cr{margin-top:0}
 }
 @media (max-width:380px){ .fab .word{display:none} }
 </style>
@@ -236,6 +261,16 @@ a{color:inherit}
     <button type="button" id="heroEnter">대학 고르기 →</button>
     <button type="button" class="ghost" id="heroCourse">📚 권장과목 확인</button>
   </div>
+  <div class="makers">
+    <div class="maker">
+      <span class="role">IDEA COLLABORATION</span>
+      <b>(남양주) 다산고 이용휘 · (광명) 광문고 고승준</b>
+    </div>
+    <div class="maker">
+      <span class="role">CINEMA DESIGN &amp; DEVELOPMENT</span>
+      <b>(춘천) 강원사대부고 박상근</b>
+    </div>
+  </div>
   <div class="stats">
     <div class="stat"><b>25</b><span>수록 대학</span></div>
     <div class="stat"><b>90+</b><span>원문 사례</span></div>
@@ -249,10 +284,24 @@ a{color:inherit}
     <input id="search" class="search" type="search" placeholder="대학명 검색: 연세대, 중앙대, 부산대…" autocomplete="off" aria-label="대학 검색">
   </div>
   <div class="filters" id="filters" role="group" aria-label="지역 필터"></div>
+  <p class="legend">
+    <span class="st is-case">사례 수록</span> 대학이 실제 지원자의 학생부를 평가한 사례가 있음
+    <span class="st is-example">기재 예시</span> 대학이 만든 예시만 있음
+    <span class="st is-story">합격 수기</span> 합격생 수기·인터뷰만 있음
+    <span class="st is-none">사례 없음</span> 평가 기준만 수록
+  </p>
   <div id="grid" class="grid"></div>
 </main>
 
 <footer class="foot">
+  <div class="credit">
+    <img src="assets/logo.png" alt="모두의진학" width="248" height="48" decoding="async">
+    <div>
+      <b>Copyright@All Teachers</b>
+      <span>IDEA COLLABORATION · (남양주) 다산고 이용휘 · (광명) 광문고 고승준<br>
+      CINEMA DESIGN &amp; DEVELOPMENT · (춘천) 강원사대부고 박상근</span>
+    </div>
+  </div>
   본 자료는 각 대학이 공개한 2027학년도 학생부종합전형 가이드북·안내서 원문을 바탕으로 제작한 상담·연수용 요약 해설입니다.<br>
   실제 지원 시에는 반드시 해당 대학의 최신 모집요강과 가이드북 원문을 확인해 주세요. 권장과목 데이터 출처: 2028학년도 권역별 대학별 권장과목(어디가).
 </footer>
@@ -281,34 +330,34 @@ a{color:inherit}
 <script>
 /* ── 대학 목록 ───────────────────────────────────────────── */
 const UNIS = [
- {slug:"ewha",         name:"이화여대",   eng:"Ewha Womans University",       theme:"민트 시네마",   accent:"#0c9c88", region:"서울", isNew:false, desc:"좋은 기록과 아쉬운 기록을 사정관 시선으로 읽는 원문 극장"},
- {slug:"kookmin",      name:"국민대",     eng:"Kookmin University",           theme:"블루 시네마",   accent:"#1f5da8", region:"서울", isNew:false, desc:"전공별 사례와 평가 포인트를 원문 기준으로 연결"},
- {slug:"khu",          name:"경희대",     eng:"Kyung Hee University",         theme:"버건디 골드",   accent:"#bf2637", region:"서울", isNew:false, desc:"사례로 보는 평가요소를 고급 매거진형으로 읽기"},
- {slug:"uos",          name:"서울시립대", eng:"University of Seoul",          theme:"시티 블루",     accent:"#168ed0", region:"서울", isNew:false, desc:"학업·잠재·사회 역량을 도시형 블루 톤으로 분석"},
- {slug:"dongguk",      name:"동국대",     eng:"Dongguk University",           theme:"브론즈 오렌지", accent:"#f0642e", region:"서울", isNew:false, desc:"학생부위주전형 평가기준과 실제 사례를 함께 읽기"},
- {slug:"soongsil",     name:"숭실대",     eng:"Soongsil University",          theme:"SSU 옐로 블루", accent:"#155aa0", region:"서울", isNew:false, desc:"탐구가 서사로 이어지는 과정을 사례 중심으로 분석"},
- {slug:"hanyang-erica",name:"한양대 ERICA",eng:"Hanyang University ERICA",    theme:"에리카 스카이", accent:"#177eb9", region:"경기", isNew:false, desc:"ERICA 평가 기준과 사례를 상담 장면으로 연결"},
- {slug:"inha",         name:"인하대",     eng:"Inha University",              theme:"인하 블루",     accent:"#1474a8", region:"인천", isNew:false, desc:"기초학업·진로탐구·공동체 역량을 사례로 읽기"},
- {slug:"hongik",       name:"홍익대",     eng:"Hongik University",            theme:"홍익 레드",     accent:"#bf2e3b", region:"서울", isNew:false, desc:"전형 평가의 관점과 학생부 사례를 원문에서 확인"},
-
- {slug:"yonsei",       name:"연세대",     eng:"Yonsei University",            theme:"연세 네이비",   accent:"#0b4da2", region:"서울", isNew:true,  desc:"종합평가Ⅰ·Ⅱ 구조와 학생부 기재 예시를 원문으로 읽기"},
- {slug:"hanyang",      name:"한양대",     eng:"Hanyang University",           theme:"한양 딥블루",   accent:"#12457f", region:"서울", isNew:true,  desc:"기초·심층 학업역량과 “전공보다 계열”이라는 평가 관점"},
- {slug:"cau",          name:"중앙대",     eng:"Chung-Ang University",         theme:"중앙 블루",     accent:"#0f4c9a", region:"서울", isNew:true,  desc:"전형별 반영비율 차이와 합격생 4인의 학생부 비교"},
- {slug:"hufs",         name:"한국외대",   eng:"HUFS",                         theme:"외대 코발트",   accent:"#1b4f9c", region:"서울", isNew:true,  desc:"학생부 항목별 사례집으로 각 칸의 독해법 확인"},
- {slug:"sejong",       name:"세종대",     eng:"Sejong University",            theme:"세종 크림슨",   accent:"#b8322f", region:"서울", isNew:true,  desc:"창의융합역량이라는 고유 평가요소와 기재 예시"},
- {slug:"seoultech",    name:"서울과기대", eng:"SeoulTech",                    theme:"과기대 인디고", accent:"#12558f", region:"서울", isNew:true,  desc:"진로역량 45% 구조와 입학사정관·합격생의 목소리"},
- {slug:"kw",           name:"광운대",     eng:"Kwangwoon University",         theme:"광운 버건디",   accent:"#9b2743", region:"서울", isNew:true,  desc:"면접형·서류형 비율 차이와 합격생의 준비 과정"},
- {slug:"smu",          name:"상명대",     eng:"Sangmyung University",         theme:"상명 마린블루", accent:"#1d6a9c", region:"서울", isNew:true,  desc:"다섯 개 평가항목의 %가 명시된 구조와 면접 준비법"},
- {slug:"sungshin",     name:"성신여대",   eng:"Sungshin Women's University",  theme:"성신 코랄",     accent:"#c1503a", region:"서울", isNew:true,  desc:"전형에 따라 진로·학업의 순서가 뒤집히는 구조"},
- {slug:"myongji",      name:"명지대",     eng:"Myongji University",           theme:"명지 스카이",   accent:"#1668b3", region:"서울", isNew:true,  desc:"진로역량 500점 구조와 합격자 A·B의 평가근거"},
- {slug:"dankook",      name:"단국대",     eng:"Dankook University",           theme:"단국 블루",     accent:"#0b5cab", region:"경기", isNew:true,  desc:"전형별 항목 반영비율과 합격자 A·B 비교표"},
- {slug:"kyonggi",      name:"경기대",     eng:"Kyonggi University",           theme:"경기 마린",     accent:"#1d5aa8", region:"경기", isNew:true,  desc:"BARUN 역량 기반 평가지표와 계열별 우수 사례"},
- {slug:"inu",          name:"인천대",     eng:"Incheon National University",  theme:"INU 하버블루",  accent:"#1a70a8", region:"인천", isNew:true,  desc:"발전역량을 포함한 네 개 역량 구조와 합격생 이야기"},
- {slug:"pnu",          name:"부산대",     eng:"Pusan National University",    theme:"부산 오션블루", accent:"#0f5fa8", region:"부산", isNew:true,  desc:"학업·탐구·사회역량 40:40:20과 권장과목 이수 사례"},
- {slug:"kangwon",      name:"강원대",     eng:"Kangwon National University",  theme:"강원 레이크",   accent:"#15628f", region:"강원", isNew:true,  desc:"유형Ⅰ·Ⅱ 이원 구조와 학생부 항목별 평가사례"},
- {slug:"gnue",         name:"광주교대",   eng:"Gwangju National Univ. of Education", theme:"교대 에메랄드", accent:"#1a7a5e", region:"광주", isNew:true, desc:"교직역량 40%라는 교원양성대학 고유 구조"}
+ {slug:"kangwon", name:"강원대", eng:"Kangwon National University", theme:"강원 레이크", accent:"#15628f", region:"강원", status:"case", isNew:true, desc:"유형Ⅰ·Ⅱ 이원 구조와 학생부 항목별 평가사례"},
+ {slug:"kyonggi", name:"경기대", eng:"Kyonggi University", theme:"경기 마린", accent:"#1d5aa8", region:"경기", status:"case", isNew:true, desc:"BARUN 역량 기반 평가지표와 계열별 우수 사례"},
+ {slug:"khu", name:"경희대", eng:"Kyung Hee University", theme:"버건디 골드", accent:"#bf2637", region:"서울", status:"case", isNew:false, desc:"사례로 보는 평가요소를 고급 매거진형으로 읽기"},
+ {slug:"kw", name:"광운대", eng:"Kwangwoon University", theme:"광운 버건디", accent:"#9b2743", region:"서울", status:"story", isNew:true, desc:"면접형·서류형 비율 차이와 합격생의 준비 과정"},
+ {slug:"gnue", name:"광주교대", eng:"Gwangju National Univ. of Education", theme:"교대 에메랄드", accent:"#1a7a5e", region:"광주", status:"case", isNew:true, desc:"교직역량 40%라는 교원양성대학 고유 구조"},
+ {slug:"kookmin", name:"국민대", eng:"Kookmin University", theme:"블루 시네마", accent:"#1f5da8", region:"서울", status:"case", isNew:false, desc:"전공별 사례와 평가 포인트를 원문 기준으로 연결"},
+ {slug:"dankook", name:"단국대", eng:"Dankook University", theme:"단국 블루", accent:"#0b5cab", region:"경기", status:"case", isNew:true, desc:"전형별 항목 반영비율과 합격자 A·B 비교표"},
+ {slug:"dongguk", name:"동국대", eng:"Dongguk University", theme:"브론즈 오렌지", accent:"#f0642e", region:"서울", status:"none", isNew:false, desc:"학생부위주전형 평가기준과 실제 사례를 함께 읽기"},
+ {slug:"myongji", name:"명지대", eng:"Myongji University", theme:"명지 스카이", accent:"#1668b3", region:"서울", status:"case", isNew:true, desc:"진로역량 500점 구조와 합격자 A·B의 평가근거"},
+ {slug:"pnu", name:"부산대", eng:"Pusan National University", theme:"부산 오션블루", accent:"#0f5fa8", region:"부산", status:"case", isNew:true, desc:"학업·탐구·사회역량 40:40:20과 권장과목 이수 사례"},
+ {slug:"smu", name:"상명대", eng:"Sangmyung University", theme:"상명 마린블루", accent:"#1d6a9c", region:"서울", status:"example", isNew:true, desc:"다섯 개 평가항목의 %가 명시된 구조와 면접 준비법"},
+ {slug:"seoultech", name:"서울과기대", eng:"SeoulTech", theme:"과기대 인디고", accent:"#12558f", region:"서울", status:"story", isNew:true, desc:"진로역량 45% 구조와 입학사정관·합격생의 목소리"},
+ {slug:"uos", name:"서울시립대", eng:"University of Seoul", theme:"시티 블루", accent:"#168ed0", region:"서울", status:"case", isNew:false, desc:"학업·잠재·사회 역량을 도시형 블루 톤으로 분석"},
+ {slug:"sungshin", name:"성신여대", eng:"Sungshin Women's University", theme:"성신 코랄", accent:"#c1503a", region:"서울", status:"case", isNew:true, desc:"전형에 따라 진로·학업의 순서가 뒤집히는 구조"},
+ {slug:"sejong", name:"세종대", eng:"Sejong University", theme:"세종 크림슨", accent:"#b8322f", region:"서울", status:"example", isNew:true, desc:"창의융합역량이라는 고유 평가요소와 기재 예시"},
+ {slug:"soongsil", name:"숭실대", eng:"Soongsil University", theme:"SSU 옐로 블루", accent:"#155aa0", region:"서울", status:"case", isNew:false, desc:"탐구가 서사로 이어지는 과정을 사례 중심으로 분석"},
+ {slug:"yonsei", name:"연세대", eng:"Yonsei University", theme:"연세 네이비", accent:"#0b4da2", region:"서울", status:"example", isNew:true, desc:"종합평가Ⅰ·Ⅱ 구조와 학생부 기재 예시를 원문으로 읽기"},
+ {slug:"ewha", name:"이화여대", eng:"Ewha Womans University", theme:"민트 시네마", accent:"#0c9c88", region:"서울", status:"case", isNew:false, desc:"좋은 기록과 아쉬운 기록을 사정관 시선으로 읽는 원문 극장"},
+ {slug:"inu", name:"인천대", eng:"Incheon National University", theme:"INU 하버블루", accent:"#1a70a8", region:"인천", status:"story", isNew:true, desc:"발전역량을 포함한 네 개 역량 구조와 합격생 이야기"},
+ {slug:"inha", name:"인하대", eng:"Inha University", theme:"인하 블루", accent:"#1474a8", region:"인천", status:"none", isNew:false, desc:"기초학업·진로탐구·공동체 역량을 사례로 읽기"},
+ {slug:"cau", name:"중앙대", eng:"Chung-Ang University", theme:"중앙 블루", accent:"#0f4c9a", region:"서울", status:"case", isNew:true, desc:"전형별 반영비율 차이와 합격생 4인의 학생부 비교"},
+ {slug:"hufs", name:"한국외대", eng:"HUFS", theme:"외대 코발트", accent:"#1b4f9c", region:"서울", status:"case", isNew:true, desc:"학생부 항목별 사례집으로 각 칸의 독해법 확인"},
+ {slug:"hanyang", name:"한양대", eng:"Hanyang University", theme:"한양 딥블루", accent:"#12457f", region:"서울", status:"none", isNew:true, desc:"기초·심층 학업역량과 “전공보다 계열”이라는 평가 관점"},
+ {slug:"hanyang-erica", name:"한양대 ERICA", eng:"Hanyang University ERICA", theme:"에리카 스카이", accent:"#177eb9", region:"경기", status:"case", isNew:false, desc:"ERICA 평가 기준과 사례를 상담 장면으로 연결"},
+ {slug:"hongik", name:"홍익대", eng:"Hongik University", theme:"홍익 레드", accent:"#bf2e3b", region:"서울", status:"none", isNew:false, desc:"전형 평가의 관점과 학생부 사례를 원문에서 확인"}
 ];
 
+const STATUS_CHIP = {case:"사례 수록", example:"기재 예시", story:"합격 수기", none:"사례 없음", legacy:""};
 const REGIONS = ["전체","서울","경기","인천","부산","강원","광주"];
 let activeRegion = "전체";
 let activeQuery = "";
@@ -344,8 +393,8 @@ function render(){
   g.innerHTML = arr.map((u, i) => `
     <article class="card" style="--accent:${esc(u.accent)}">
       <div class="top">
-        <span class="ep">EP ${String(i+1).padStart(2,'0')}</span>
         <span class="theme">${esc(u.theme)}</span>
+        ${STATUS_CHIP[u.status] ? `<span class="st is-${esc(u.status)}">${esc(STATUS_CHIP[u.status])}</span>` : ''}
         ${u.isNew ? '<span class="new">NEW</span>' : ''}
       </div>
       <h3>${esc(u.name)}편</h3>
